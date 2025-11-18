@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:8080
+
+###
+POST {{baseUrl}}/produtos
+Content-Type: application/json
+
+{
+  "nome": "Notebook 16GB",
+  "descricao": "Notebook para desenvolvimento",
+  "preco": 3500.00,
+  "tipo": "PRODUTO",
+  "ativo": true
+}
+
+###
+POST {{baseUrl}}/produtos
+Content-Type: application/json
+
+{
+  "nome": "Mouse Gamer",
+  "descricao": "Mouse com DPI ajustável",
+  "preco": 150.00,
+  "tipo": "PRODUTO",
+  "ativo": true
+}
+
+###
+POST {{baseUrl}}/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI",
+  "descricao": "Cabo 2m",
+  "preco": 50.00,
+  "tipo": "PRODUTO",
+  "ativo": false
+}
+
+###
+POST {{baseUrl}}/produtos
+Content-Type: application/json
+
+{
+  "nome": "Instalação",
+  "descricao": "Serviço de instalação e configuração",
+  "preco": 200.00,
+  "tipo": "SERVICO",
+  "ativo": true
+}
+
+###
+POST {{baseUrl}}/produtos
+Content-Type: application/json
+
+{
+  "nome": "Suporte Técnico",
+  "descricao": "Atendimento remoto",
+  "preco": 120.00,
+  "tipo": "SERVICO",
+  "ativo": true
+}
+
+###
+POST {{baseUrl}}/pedidos
+Content-Type: application/json
+
+{
+  "status": "ABERTO"
+}
+
+###
+POST {{baseUrl}}/pedidos
+Content-Type: application/json
+
+{
+  "status": "ABERTO"
+}
