@@ -1,0 +1,142 @@
+{
+  "info": {
+    "name": "DesafioIII API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Bootstrap: Notebook ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/produtos?nome=Notebook%2016GB" },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "const d = pm.response.json();",
+        "if (d.content && d.content.length) { pm.collectionVariables.set('NOTEBOOK_ID', d.content[0].id); }"
+      ] } } ]
+    },
+    {
+      "name": "Bootstrap: Cabo HDMI ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/produtos?nome=Cabo%20HDMI" },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "const d = pm.response.json();",
+        "if (d.content && d.content.length) { pm.collectionVariables.set('CABO_ID', d.content[0].id); }"
+      ] } } ]
+    },
+    {
+      "name": "Bootstrap: Pedido ABERTO ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/pedidos?status=ABERTO" },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "const d = pm.response.json();",
+        "if (d.content && d.content.length) { pm.collectionVariables.set('PEDIDO_ABERTO_ID', d.content[0].id); }"
+      ] } } ]
+    },
+    {
+      "name": "Bootstrap: Pedido FECHADO ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/pedidos?status=FECHADO" },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "const d = pm.response.json();",
+        "if (d.content && d.content.length) { pm.collectionVariables.set('PEDIDO_FECHADO_ID', d.content[0].id); }"
+      ] } } ]
+    },
+    {
+      "name": "Bootstrap: Item do Pedido ABERTO",
+      "request": { "method": "GET", "url": "{{baseUrl}}/pedidos/{{PEDIDO_ABERTO_ID}}/itens" },
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "const d = pm.response.json();",
+        "if (d.content && d.content.length) { pm.collectionVariables.set('ITEM_ID', d.content[0].id); }"
+      ] } } ]
+    },
+    {
+      "name": "Listar Produtos",
+      "request": { "method": "GET", "url": "{{baseUrl}}/produtos" }
+    },
+    {
+      "name": "Produtos SERVICO ativo",
+      "request": { "method": "GET", "url": "{{baseUrl}}/produtos?tipo=SERVICO&ativo=true" }
+    },
+    {
+      "name": "Produtos por preço (100-300)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/produtos?precoMin=100&precoMax=300" }
+    },
+    {
+      "name": "Buscar por nome (Mouse Gamer)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/produtos?nome=Mouse%20Gamer" }
+    },
+    {
+      "name": "Criar Produto",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Produto Teste\",\n  \"descricao\": \"Desc\",\n  \"preco\": 99.00,\n  \"tipo\": \"PRODUTO\",\n  \"ativo\": true\n}" },
+        "url": "{{baseUrl}}/produtos"
+      }
+    },
+    {
+      "name": "Listar Pedidos",
+      "request": { "method": "GET", "url": "{{baseUrl}}/pedidos" }
+    },
+    {
+      "name": "Criar Pedido (ABERTO)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"ABERTO\"\n}" },
+        "url": "{{baseUrl}}/pedidos"
+      }
+    },
+    {
+      "name": "Adicionar Item ao Pedido",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"produtoId\": \"{{NOTEBOOK_ID}}\",\n  \"quantidade\": 2\n}" },
+        "url": "{{baseUrl}}/pedidos/{{PEDIDO_ABERTO_ID}}/itens"
+      }
+    },
+    {
+      "name": "Aplicar Desconto (ABERTO)",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"percentual\": 10\n}" },
+        "url": "{{baseUrl}}/pedidos/{{PEDIDO_ABERTO_ID}}/desconto"
+      }
+    },
+    {
+      "name": "Fechar Pedido",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"FECHADO\"\n}" },
+        "url": "{{baseUrl}}/pedidos/{{PEDIDO_ABERTO_ID}}"
+      }
+    },
+    {
+      "name": "Erro: Adicionar Item Inativo",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"produtoId\": \"{{CABO_ID}}\",\n  \"quantidade\": 1\n}" },
+        "url": "{{baseUrl}}/pedidos/{{PEDIDO_ABERTO_ID}}/itens"
+      }
+    },
+    {
+      "name": "Erro: Desconto em FECHADO",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"percentual\": 5\n}" },
+        "url": "{{baseUrl}}/pedidos/{{PEDIDO_FECHADO_ID}}/desconto"
+      }
+    },
+    {
+      "name": "Erro: Excluir Produto Associado",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/produtos/{{NOTEBOOK_ID}}" }
+    },
+    {
+      "name": "Atualizar Quantidade do Item",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/pedidos/{{PEDIDO_ABERTO_ID}}/itens/{{ITEM_ID}}?quantidade=3" }
+    }
+  ]
+}

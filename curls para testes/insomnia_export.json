@@ -1,0 +1,28 @@
+{
+  "__export_format": 4,
+  "__export_date": "2025-11-18T19:18:00Z",
+  "__export_source": "insomnia.desktop",
+  "resources": [
+    { "_id": "wrk_desafioIII", "_type": "workspace", "name": "DesafioIII" },
+    { "_id": "env_desafioIII", "_type": "environment", "parentId": "wrk_desafioIII", "name": "Base Env", "data": { "baseUrl": "http://localhost:8080" } },
+    { "_id": "req_boot_nb", "_type": "request", "parentId": "wrk_desafioIII", "name": "Bootstrap: Notebook ID", "method": "GET", "url": "{{ baseUrl }}/produtos?nome=Notebook%2016GB" },
+    { "_id": "req_boot_cabo", "_type": "request", "parentId": "wrk_desafioIII", "name": "Bootstrap: Cabo HDMI ID", "method": "GET", "url": "{{ baseUrl }}/produtos?nome=Cabo%20HDMI" },
+    { "_id": "req_boot_aberto", "_type": "request", "parentId": "wrk_desafioIII", "name": "Bootstrap: Pedido ABERTO", "method": "GET", "url": "{{ baseUrl }}/pedidos?status=ABERTO" },
+    { "_id": "req_boot_fechado", "_type": "request", "parentId": "wrk_desafioIII", "name": "Bootstrap: Pedido FECHADO", "method": "GET", "url": "{{ baseUrl }}/pedidos?status=FECHADO" },
+    { "_id": "req_boot_itens_aberto", "_type": "request", "parentId": "wrk_desafioIII", "name": "Bootstrap: Itens do Pedido ABERTO", "method": "GET", "url": "{{ baseUrl }}/pedidos/{% response 'req_boot_aberto', 'body', 'jsonpath', '$.content[0].id' %}/itens" },
+    { "_id": "req_list_produtos", "_type": "request", "parentId": "wrk_desafioIII", "name": "Listar Produtos", "method": "GET", "url": "{{ baseUrl }}/produtos" },
+    { "_id": "req_prod_servico", "_type": "request", "parentId": "wrk_desafioIII", "name": "Produtos SERVICO ativo", "method": "GET", "url": "{{ baseUrl }}/produtos?tipo=SERVICO&ativo=true" },
+    { "_id": "req_prod_preco", "_type": "request", "parentId": "wrk_desafioIII", "name": "Produtos por preço (100-300)", "method": "GET", "url": "{{ baseUrl }}/produtos?precoMin=100&precoMax=300" },
+    { "_id": "req_busca_nome", "_type": "request", "parentId": "wrk_desafioIII", "name": "Buscar por nome (Mouse Gamer)", "method": "GET", "url": "{{ baseUrl }}/produtos?nome=Mouse%20Gamer" },
+    { "_id": "req_criar_prod", "_type": "request", "parentId": "wrk_desafioIII", "name": "Criar Produto", "method": "POST", "url": "{{ baseUrl }}/produtos", "body": { "mimeType": "application/json", "text": "{\n  \"nome\": \"Produto Teste\",\n  \"descricao\": \"Desc\",\n  \"preco\": 99.00,\n  \"tipo\": \"PRODUTO\",\n  \"ativo\": true\n}" } },
+    { "_id": "req_list_pedidos", "_type": "request", "parentId": "wrk_desafioIII", "name": "Listar Pedidos", "method": "GET", "url": "{{ baseUrl }}/pedidos" },
+    { "_id": "req_criar_pedido", "_type": "request", "parentId": "wrk_desafioIII", "name": "Criar Pedido (ABERTO)", "method": "POST", "url": "{{ baseUrl }}/pedidos", "body": { "mimeType": "application/json", "text": "{\n  \"status\": \"ABERTO\"\n}" } },
+    { "_id": "req_add_item", "_type": "request", "parentId": "wrk_desafioIII", "name": "Adicionar Item ao Pedido", "method": "POST", "url": "{{ baseUrl }}/pedidos/{% response 'req_boot_aberto', 'body', 'jsonpath', '$.content[0].id' %}/itens", "body": { "mimeType": "application/json", "text": "{\n  \"produtoId\": \"{% response 'req_boot_nb', 'body', 'jsonpath', '$.content[0].id' %}\",\n  \"quantidade\": 2\n}" } },
+    { "_id": "req_desconto", "_type": "request", "parentId": "wrk_desafioIII", "name": "Aplicar Desconto (ABERTO)", "method": "PUT", "url": "{{ baseUrl }}/pedidos/{% response 'req_boot_aberto', 'body', 'jsonpath', '$.content[0].id' %}/desconto", "body": { "mimeType": "application/json", "text": "{\n  \"percentual\": 10\n}" } },
+    { "_id": "req_fechar", "_type": "request", "parentId": "wrk_desafioIII", "name": "Fechar Pedido", "method": "PUT", "url": "{{ baseUrl }}/pedidos/{% response 'req_boot_aberto', 'body', 'jsonpath', '$.content[0].id' %}", "body": { "mimeType": "application/json", "text": "{\n  \"status\": \"FECHADO\"\n}" } },
+    { "_id": "req_inativo", "_type": "request", "parentId": "wrk_desafioIII", "name": "Erro: Adicionar Item Inativo", "method": "POST", "url": "{{ baseUrl }}/pedidos/{% response 'req_boot_aberto', 'body', 'jsonpath', '$.content[0].id' %}/itens", "body": { "mimeType": "application/json", "text": "{\n  \"produtoId\": \"{% response 'req_boot_cabo', 'body', 'jsonpath', '$.content[0].id' %}\",\n  \"quantidade\": 1\n}" } },
+    { "_id": "req_desc_fechado", "_type": "request", "parentId": "wrk_desafioIII", "name": "Erro: Desconto em FECHADO", "method": "PUT", "url": "{{ baseUrl }}/pedidos/{% response 'req_boot_fechado', 'body', 'jsonpath', '$.content[0].id' %}/desconto", "body": { "mimeType": "application/json", "text": "{\n  \"percentual\": 5\n}" } },
+    { "_id": "req_delete_assoc", "_type": "request", "parentId": "wrk_desafioIII", "name": "Erro: Excluir Produto Associado", "method": "DELETE", "url": "{{ baseUrl }}/produtos/{% response 'req_boot_nb', 'body', 'jsonpath', '$.content[0].id' %}" },
+    { "_id": "req_update_qty", "_type": "request", "parentId": "wrk_desafioIII", "name": "Atualizar Quantidade do Item", "method": "PUT", "url": "{{ baseUrl }}/pedidos/{% response 'req_boot_aberto', 'body', 'jsonpath', '$.content[0].id' %}/itens/{% response 'req_boot_itens_aberto', 'body', 'jsonpath', '$.content[0].id' %}?quantidade=3" }
+  ]
+}
